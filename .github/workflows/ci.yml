@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          # package-lock.json などが入ったら有効化:
+          # cache: npm
+
+      # 派生プロジェクトで package.json を追加したら、必要なステップのコメントを外して使う。
+
+      # - name: Install dependencies
+      #   run: npm ci
+
+      # - name: Lint
+      #   run: npm run lint
+
+      # - name: Typecheck
+      #   run: npm run typecheck
+
+      # - name: Test
+      #   run: npm test
+
+      - name: Placeholder
+        run: echo "CI is wired up. Uncomment the steps above as the project grows."

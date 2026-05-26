@@ -1,0 +1,26 @@
+{
+  "name": "claude-code-template",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "remoteUser": "node",
+  "containerUser": "node",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  // ホストの ~/.claude（ログイン情報・グローバル設定・skills 等）をコンテナへ共有したい場合は
+  // 下の mounts を有効化する。テンプレート利用者が任意で選択できるよう既定では無効化。
+  // "mounts": [
+  //   "source=${localEnv:HOME}/.claude,target=/home/node/.claude,type=bind,consistency=cached"
+  // ],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "anthropic.claude-code"
+      ]
+    }
+  },
+  "postCreateCommand": "claude --version || true"
+}
